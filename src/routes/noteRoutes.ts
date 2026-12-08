@@ -9,4 +9,4 @@ router.get('/:id', noteController.getById);
 router.put('/:id', noteController.update);
 router.delete('/:id', noteController.delete);
 
-export default router;
+export default router;  

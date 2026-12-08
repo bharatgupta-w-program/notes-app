@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Noted</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>📝 Noted</h1>
+    <div id="userBox" class="user-box hidden">
+      <span id="userEmail"></span>
+      <a href="/docs" target="_blank" class="link">API docs</a>
+      <button id="logoutBtn" class="btn btn-light">Log out</button>
+    </div>
+  </header>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- ===== Login / Register ===== -->
+  <main id="authView" class="container narrow">
+    <div class="card">
+      <div class="tabs">
+        <button class="tab active" data-tab="login">Log in</button>
+        <button class="tab" data-tab="register">Register</button>
+      </div>
+
+      <form id="loginForm" class="form">
+        <label>Email <input type="email" name="email" required /></label>
+        <label>Password <input type="password" name="password" required /></label>
+        <button type="submit" class="btn">Log in</button>
+      </form>
+
+      <form id="registerForm" class="form hidden">
+        <label>Name (optional) <input type="text" name="name" /></label>
+        <label>Email <input type="email" name="email" required /></label>
+        <label>Password (min 8 characters) <input type="password" name="password" minlength="8" required /></label>
+        <button type="submit" class="btn">Create account</button>
+      </form>
+    </div>
+  </main>
+
+  <!-- ===== Notes ===== -->
+  <main id="notesView" class="container hidden">
+    <section class="card">
+      <h2 id="formTitle">New note</h2>
+      <form id="noteForm" class="form">
+        <input type="hidden" name="id" />
+        <input type="text" name="title" placeholder="Title" required />
+        <textarea name="body" rows="3" placeholder="Write something..."></textarea>
+        <div class="row">
+          <button type="submit" class="btn" id="saveBtn">Add note</button>
+          <button type="button" class="btn btn-light hidden" id="cancelEditBtn">Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="filters">
+        <input type="search" id="search" placeholder="Search titles..." />
+        <select id="sort">
+          <option value="created_at">Newest first</option>
+          <option value="created_at_asc">Oldest first</option>
+          <option value="updated_at">Recently updated</option>
+          <option value="title">Title A–Z</option>
+        </select>
+        <label class="inline">From <input type="date" id="startDate" /></label>
+        <label class="inline">To <input type="date" id="endDate" /></label>
+        <label class="inline checkbox"><input type="checkbox" id="showDeleted" /> Show deleted</label>
+      </div>
+
+      <p id="listInfo" class="muted"></p>
+      <ul id="notesList" class="notes"></ul>
+      <button id="loadMoreBtn" class="btn btn-light full hidden">Load more</button>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
+
